@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SportSlug {
+  badminton
+  tennis
+  basketball
+  football
+  running
+  training
+}
+
+model Product {
+  id               String    @id
+  slug             String    @unique
+  name             String
+  brand            String
+  sport            SportSlug
+  sportLabel       String
+  category         String
+  price            Float
+  compareAtPrice   Float?
+  currency         String
+  image            String
+  images           Json
+  shortDescription String
+  description      String
+  inStock          Boolean
+  rating           Float
+  reviewCount      Int
+  specs            Json
+  tags             Json
+}
